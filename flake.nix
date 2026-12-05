@@ -8,7 +8,7 @@
     overlay = (final: prev: {
       pythonPackagesExtensions = prev.pythonPackagesExtensions ++ [(python-final: python-prev: with python-final; {
         scapy = python-prev.scapy.overrideAttrs (old: {
-          patches = (old.patches or []) ++ (lib.optionals stdenv.isDarwin [
+          patches = (old.patches or []) ++ (lib.optionals stdenv.hostPlatform.isDarwin [
             ./scapy/darwin-ioctl.patch
           ]);
         });
